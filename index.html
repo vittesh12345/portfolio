@@ -184,7 +184,11 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 
 /* contact */
-.contact .links{margin-top:28px}
+.contact .links{margin-top:24px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:28px}
+.mail a{font-family:var(--head);font-weight:600;font-size:clamp(22px,3.2vw,36px);line-height:1.15;overflow-wrap:anywhere}
+.mail button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #fff;background:#fff;color:#14208f;font:600 15px var(--body);cursor:pointer}
+.mail button:hover{background:#ffe3da}
 .contact .links a{min-height:52px;font-size:17px;padding:0 22px}
 .colo{margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3);font-size:14px;color:#cdd4ff;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
 </style>
@@ -707,7 +711,11 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
 <footer class="band blue contact" id="contact">
   <div class="in">
     <h2>Get in touch</h2>
-    <p class="sub">LinkedIn is the best way to reach me. I'm always glad to talk about research, space systems, or helping a student land a first lab role.</p>
+    <p class="sub">Email me or find me on LinkedIn. I'm always glad to talk about research, space systems, or helping a student land a first lab role.</p>
+    <div class="mail">
+      <a href="mailto:vittesh.maganti@vanderbilt.edu">vittesh.maganti@vanderbilt.edu</a>
+      <button type="button" id="copy-email">Copy email</button>
+    </div>
     <ul class="links">
       <li><a href="https://www.linkedin.com/in/vittesh-ram-maganti-1809902b2/">LinkedIn</a></li>
       <li><a href="https://github.com/vittesh12345">GitHub</a></li>
@@ -748,6 +756,14 @@ figcaption{font-size:14px;color:var(--mute);margin-top:10px}
     cards.forEach(c => { c.hidden = f !== "all" && !c.dataset.t.split(" ").includes(f); });
   };
   buttons.forEach(b => b.addEventListener("click", () => apply(b.dataset.f)));
+
+  const copy = document.getElementById("copy-email");
+  if (copy) copy.addEventListener("click", () => {
+    const done = t => { copy.textContent = t; setTimeout(() => { copy.textContent = "Copy email"; }, 2200); };
+    try {
+      navigator.clipboard.writeText("vittesh.maganti@vanderbilt.edu").then(() => done("Copied"), () => done("Select the address to copy"));
+    } catch (e) { done("Select the address to copy"); }
+  });
 }
 </script>
 </body>

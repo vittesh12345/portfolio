@@ -23,8 +23,8 @@ interests) and **Get in touch**.
   still going.
 - Colors and fonts are CSS custom properties at the top of the `<style>` block. They use
   `light-dark()`, so the page follows the visitor's light or dark setting.
-- There is no phone number or email on the page on purpose; contact goes through LinkedIn, GitHub
-  and Devpost.
+- Contact is the Vanderbilt email in the last section (shown as text, with a Copy button) plus
+  LinkedIn, GitHub and Devpost. There is no phone number on the page on purpose.
 
 ## Preview locally
 
